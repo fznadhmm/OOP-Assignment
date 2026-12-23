@@ -9,23 +9,53 @@ Setiap buku disimpan di **Rak Buku** beserta progresnya, sehingga bisa berpindah
 
 ## Tampilan
 
-## Tampilan
+### 1. Tampilan awal
 
-| Tampilan awal | Saat menyimpan |
-|---|---|
-| ![Tampilan awal](<screenshot/1-Tampilan Awal.png>) | ![Saving](<screenshot/2 - Tampilan Saving (tambah buku baru).png>) |
+Saat program dibuka, data diambil dari database. Semua buku muncul di Rak Buku beserta progresnya.
 
-| Catatan tersimpan | Database |
-|---|---|
-| ![Catatan](<screenshot/3 - Tampilan Catatan tersimpan.png>) | ![Database](<screenshot/6. Tampilan CMD Select dari database.png>) |
+![1. Tampilan awal](<screenshot/1-Tampilan Awal.png>)
 
-| Saat mengubah | Berhasil diubah |
-|---|---|
-| ![Mengubah](<screenshot/4.1 - Tampilan saat tombol mengubah ditekan.png>) | ![Berhasil diubah](<screenshot/4.2 - Tampilan setelah berhasil Mengubah.png>) |
+### 2. Menyimpan buku baru
 
-| Konfirmasi hapus | Saat menghapus |
-|---|---|
-| ![Konfirmasi hapus](<screenshot/5.1 - Tampilan saat Tombol delete dipencet.png>) | ![Deleting](<screenshot/5.2 - Tampilan saat Deleting.png>) |
+Setelah **Simpan Buku** diklik, tombol dinonaktifkan dan status "Saving..." muncul selama database bekerja di thread lain.
+
+![2. Menyimpan buku baru](<screenshot/2 - Tampilan Saving (tambah buku baru).png>)
+
+### 3. Catatan tersimpan
+
+Bacaan yang dicatat masuk ke Riwayat Bacaan, dan progress bar ikut bertambah.
+
+![3. Catatan tersimpan](<screenshot/3 - Tampilan Catatan tersimpan.png>)
+
+### 4.1 Mengubah data buku
+
+Judul atau total halaman diganti lalu **Ubah Buku** diklik. Perubahan diproses di thread lain.
+
+![4.1 Mengubah data buku](<screenshot/4.1 - Tampilan saat tombol mengubah ditekan.png>)
+
+### 4.2 Berhasil diubah
+
+Data terbaru langsung tampil di Rak Buku dan form.
+
+![4.2 Berhasil diubah](<screenshot/4.2 - Tampilan setelah berhasil Mengubah.png>)
+
+### 5.1 Konfirmasi hapus
+
+Sebelum buku dihapus, muncul konfirmasi supaya tidak terhapus karena salah klik.
+
+![5.1 Konfirmasi hapus](<screenshot/5.1 - Tampilan saat Tombol delete dipencet.png>)
+
+### 5.2 Menghapus buku
+
+Status "Deleting..." muncul saat buku dan riwayatnya dihapus dalam satu transaction.
+
+![5.2 Menghapus buku](<screenshot/5.2 - Tampilan saat Deleting.png>)
+
+### 6. Isi database
+
+Hasil `SELECT` di MariaDB sebagai bukti data benar-benar tersimpan.
+
+![6. Isi database](<screenshot/6. Tampilan CMD Select dari database.png>)
 
 ## Cara Pakai
 
